@@ -1,21 +1,11 @@
 #!/bin/bash
 set -euo pipefail
 
-# Usage:
-#   ./build.sh <build_tag>
-
-BUILD_TAG="${1:-}"
-
-if [[ -z "$BUILD_TAG" ]]; then
-    echo "ERROR: BUILD_TAG not provided"
-    exit 1
-fi
-
-echo "Starting build with tag: $BUILD_TAG"
+echo "Starting simple build..."
 
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 
-BUILD_DIR="$SCRIPT_DIR/build_${BUILD_TAG}"
+BUILD_DIR="$SCRIPT_DIR/build_output"
 ARTIFACT="$BUILD_DIR/build_info.txt"
 
 # Cleanup old build
@@ -24,11 +14,10 @@ rm -rf "$BUILD_DIR"
 # Create build directory
 mkdir -p "$BUILD_DIR"
 
-echo "Generating build artifact..."
+echo "Generating artifact..."
 
 cat <<EOF > "$ARTIFACT"
 Build Successful
-Build Tag: $BUILD_TAG
 Application: app.py
 Build Time: $(date)
 EOF
